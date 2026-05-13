@@ -142,7 +142,7 @@ public class ContinuousOBBCollider {
 				double timeOfImpact = mf.getTimeOfImpact();
 				boolean isTemporal = timeOfImpact > 0 && timeOfImpact < 1;
 
-				if (!isTemporal && mf.isDiscreteCollision) {
+				if (!isTemporal && mf.isDiscreteCollision && mf.axis != null) {
 					if (mf.stepSeparation <= entityMaxStep) {
 						double sep = ContinuousSeparationManifold.withSignedEpsilon(mf.stepSeparation);
 						collisionResponseX += mf.stepSeparationAxis.x * sep;
@@ -157,7 +157,7 @@ public class ContinuousOBBCollider {
 					timeOfImpact = 0;
 				}
 
-				if (timeOfImpact >= 0 && temporalResponse > timeOfImpact) {
+				if (timeOfImpact >= 0 && temporalResponse > timeOfImpact && mf.normalAxis != null) {
 					double scale = ContinuousSeparationManifold.withSignedEpsilon(mf.normalSeparation);
 					normalX = mf.normalAxis.x * scale;
 					normalY = mf.normalAxis.y * scale;
