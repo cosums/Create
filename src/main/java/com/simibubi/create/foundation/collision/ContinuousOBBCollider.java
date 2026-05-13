@@ -142,7 +142,7 @@ public class ContinuousOBBCollider {
 				double timeOfImpact = mf.getTimeOfImpact();
 				boolean isTemporal = timeOfImpact > 0 && timeOfImpact < 1;
 
-				if (!isTemporal && mf.isDiscreteCollision) {
+				if (!isTemporal && mf.isDiscreteCollision && mf.axis != null) {
 					if (mf.stepSeparation <= entityMaxStep) {
 						double sep = ContinuousSeparationManifold.withSignedEpsilon(mf.stepSeparation);
 						collisionResponseX += mf.stepSeparationAxis.x * sep;
